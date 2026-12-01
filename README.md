@@ -23,6 +23,8 @@ npx serve .
 
 Luego visita `http://localhost:3000`.
 
+Participación en Clase Roberto Saavedra
+
 ## Controles
 
 | Tecla     | Acción     |
