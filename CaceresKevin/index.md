@@ -23,3 +23,4 @@
 ## Mejoras Pendientes (Futuras Versiones)
 - Efectos de sonido y mejoras visuales en explosiones.
 - Tabla local de mejores puntuaciones y ajustes de controles.
+- Backlog de futuras mejoras revisado para cierre.
