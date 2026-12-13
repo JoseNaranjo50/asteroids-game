@@ -9,3 +9,7 @@
 - Evitar colisiones con asteroides y gestionar vidas restantes.
 - Controles de desplazamiento, rotación y disparo documentados.
 - Indicaciones de pausa y reinicio añadidas a la guía.
+
+## Historial de Versiones y Créditos
+- v0.1: Estructura inicial del espacio de trabajo CaceresKevin.
+- Autor: Kevin Steven Cáceres Ortiz.
