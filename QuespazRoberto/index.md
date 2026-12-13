@@ -10,3 +10,10 @@
 
 Soy estudiante de Desarrollo de Software y Programación. Me interesa crear aplicaciones
 útiles y aprender buenas prácticas de trabajo colaborativo con Git y GitHub.
+
+## Habilidades
+
+### Lenguajes de programación
+- C++
+- Java
+- JavaScript
