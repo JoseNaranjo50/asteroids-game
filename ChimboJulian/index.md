@@ -1,0 +1,6 @@
+# Julian Chimbo
+
+- **Nombre:** Julian Chimbo
+- **Edad:*27* 
+- **Profesión:*chofer* 
+- **Correo:*chimbojulian728@gmail.com*
