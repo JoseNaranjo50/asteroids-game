@@ -14,3 +14,7 @@
 - v0.1: Estructura inicial del espacio de trabajo CaceresKevin.
 - Autor: Kevin Steven Cáceres Ortiz.
 - v0.2: Documentación actualizada en rama-espacio-trabajo.
+
+## Dificultad y Puntuación
+- Incremento progresivo de velocidad y asteroides por oleada.
+- Puntaje asignado según el tamaño del asteroide destruido.
