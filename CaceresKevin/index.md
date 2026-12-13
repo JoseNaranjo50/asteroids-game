@@ -18,3 +18,4 @@
 ## Dificultad y Puntuación
 - Incremento progresivo de velocidad y asteroides por oleada.
 - Puntaje asignado según el tamaño del asteroide destruido.
+- Criterio de bonificación por precisión documentado.
