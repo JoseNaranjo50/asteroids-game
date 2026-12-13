@@ -15,3 +15,7 @@
 
 - Tecnología, programación y diseño UI/UX
 - Videojuegos RPG/historia, plantas y lectura
+## Metas
+
+- Aprobar el semestre y consolidar mis proyectos de desarrollo
+- Culminar mi carrera en Desarrollo de Software
