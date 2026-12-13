@@ -17,3 +17,7 @@ Soy estudiante de Desarrollo de Software y Programación. Me interesa crear apli
 - C++
 - Java
 - JavaScript
+
+### Herramientas
+- Git y GitHub
+- Visual Studio Code
