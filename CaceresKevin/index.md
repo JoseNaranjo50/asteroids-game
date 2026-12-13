@@ -8,3 +8,4 @@
 ## Reglas y Controles del Juego
 - Evitar colisiones con asteroides y gestionar vidas restantes.
 - Controles de desplazamiento, rotación y disparo documentados.
+- Indicaciones de pausa y reinicio añadidas a la guía.
