@@ -19,3 +19,7 @@
 - Incremento progresivo de velocidad y asteroides por oleada.
 - Puntaje asignado según el tamaño del asteroide destruido.
 - Criterio de bonificación por precisión documentado.
+
+## Mejoras Pendientes (Futuras Versiones)
+- Efectos de sonido y mejoras visuales en explosiones.
+- Tabla local de mejores puntuaciones y ajustes de controles.
