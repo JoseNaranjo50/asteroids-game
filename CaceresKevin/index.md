@@ -13,3 +13,4 @@
 ## Historial de Versiones y Créditos
 - v0.1: Estructura inicial del espacio de trabajo CaceresKevin.
 - Autor: Kevin Steven Cáceres Ortiz.
+- v0.2: Documentación actualizada en rama-espacio-trabajo.
