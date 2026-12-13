@@ -10,3 +10,8 @@
 
 - Desarrollo web y móvil
 - Trabajo en equipo y resolución de problemas
+
+- ## Intereses
+
+- Tecnología, programación y diseño UI/UX
+- Videojuegos RPG/historia, plantas y lectura
