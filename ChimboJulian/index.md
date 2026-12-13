@@ -6,3 +6,7 @@
 - **Correo:**chimbojulian728@gmail.com
 ## Formación - Tecnología Superior en Desarrollo de Software (TESA)
 - Curso de Git y GitHub
+## Habilidades
+
+- Desarrollo web y móvil
+- Trabajo en equipo y resolución de problemas
