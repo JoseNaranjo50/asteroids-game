@@ -15,3 +15,11 @@ en medianos y los medianos en pequeños. El jugador tiene 3 vidas.
 | Grande    | 20     |
 | Mediano   | 50     |
 | Pequeño   | 100    |
+
+## Controles
+
+| Tecla   | Acción     |
+| ------- | ---------- |
+| ← →     | Rotar nave |
+| ↑       | Propulsar  |
+| Espacio | Disparar   |
