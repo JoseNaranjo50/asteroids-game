@@ -23,3 +23,10 @@ en medianos y los medianos en pequeños. El jugador tiene 3 vidas.
 | ← →     | Rotar nave |
 | ↑       | Propulsar  |
 | Espacio | Disparar   |
+
+
+### Cómo jugar
+
+1. Abrir `index.html` en el navegador.
+2. Usar las flechas para mover la nave y Espacio para disparar.
+3. Al perder las 3 vidas, presionar Espacio para reiniciar la partida.
