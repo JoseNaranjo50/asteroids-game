@@ -22,7 +22,7 @@ jobs:
         #Seccion 1
       - name: Informacion
         run: |
-          echo: "Seccion informacion"
+
           echo "Actor: ${{ github.actor }}"
           echo "Repositorio: ${{ github.repository }}"
           echo "Autor Repositorio: ${{ github.repository_owner }}"
@@ -31,10 +31,8 @@ jobs:
           echo "Run ID: ${{ github.run_id }}"
           echo "Workflow: ${{ github.workflow }}
 
-         #Seccion 2
-      - name: Sistema
-        run: |
-          echo: "Seccion Sistema"
+         
+    
           # Seccion 2
       - name: Sistema
         run: |
@@ -60,7 +58,6 @@ jobs:
         #Seccion 4
       - name: Despliegue simulado
         run: |
-          echo: "Seccion Despliegue simulado"
-          run: |
+          
           chmod +x scripts/index.sh
           ./scripts/index.sh
