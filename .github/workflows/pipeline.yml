@@ -33,3 +33,8 @@ jobs:
       - name: informe 
         run: |
           echo: Seccion informe
+
+        #Seccion 4
+      - name: Despliegue simulado
+        run: |
+          echo: Seccion Despliegue simulado
