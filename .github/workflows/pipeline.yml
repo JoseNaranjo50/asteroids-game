@@ -34,3 +34,17 @@ jobs:
           echo "5. Arquitectura: $(uname -m)"
           echo "6. Hostname: $(hostname)"
           echo "7. Directorio actual: $(pwd)"
+# ==========================================
+      # SECCIÓN 3: INFORME DE ESTRUCTURA
+      # ==========================================
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: 3. Informe de estructura del proyecto
+        run: |
+          echo "=== 5.3 INFORME DE CARPETA PERSONAL ==="
+          echo "Subcarpetas encontradas (3 esperadas):"
+          find Saavedra-Roberto -mindepth 1 -maxdepth 1 -type d | sort
+          echo ""
+          echo "Archivos Markdown encontrados (6 esperados):"
+          find Saavedra-Roberto -type f -name "*.md" | sort
