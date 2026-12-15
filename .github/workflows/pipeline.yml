@@ -24,4 +24,8 @@ jobs:
         run: |
           echo: Seccion informacion 
 
+         #Seccion 2
+      - name: Sistema
+        run: |
+          echo: Seccion Sistema
      
