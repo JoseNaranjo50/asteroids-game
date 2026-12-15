@@ -1,0 +1,89 @@
+
+name: Pipeline DevOps
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  informacion:
+    name: Informacion del repositorio
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Mostrar siete datos de GitHub
+        env:
+          ACTOR: ${{ github.actor }}
+          REPOSITORIO: ${{ github.repository }}
+          PROPIETARIO: ${{ github.repository_owner }}
+          RAMA: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          EJECUCION: ${{ github.run_id }}
+          WORKFLOW: ${{ github.workflow }}
+        run: |
+          echo "1. Usuario: $ACTOR"
+          echo "2. Repositorio: $REPOSITORIO"
+          echo "3. Propietario: $PROPIETARIO"
+          echo "4. Rama: $RAMA"
+          echo "5. Commit SHA: $SHA"
+          echo "6. ID de ejecucion: $EJECUCION"
+          echo "7. Workflow: $WORKFLOW"
+
+
+  sistema:
+    name: Informacion del sistema
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Mostrar siete datos del sistema
+        run: |
+          echo "1. Fecha: $(date +'%Y-%m-%d')"
+          echo "2. Hora UTC: $(date -u +'%H:%M:%S')"
+          echo "3. Sistema operativo: $(uname -s)"
+          echo "4. Kernel: $(uname -r)"
+          echo "5. Arquitectura: $(uname -m)"
+          echo "6. Hostname: $(hostname)"
+          echo "7. Directorio actual: $(pwd)"
+
+
+
+  informe:
+    name: Informe de estructura del proyecto
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Mostrar estructura personal
+        run: |
+          echo "INFORME DE ESTRUCTURA - DANTE CORNEJO"
+          echo "-----------------------------------"
+
+          echo "Carpetas encontradas:"
+          find Cornejo-Dante -mindepth 1 -maxdepth 1 -type d | sort
+
+          echo "Archivos Markdown encontrados:"
+          find Cornejo-Dante -type f -name "*.md" | sort
+
+          echo "Total de carpetas:"
+          find Cornejo-Dante -mindepth 1 -maxdepth 1 -type d | wc -l
+
+          echo "Total de archivos Markdown:"
+          find Cornejo-Dante -type f -name "*.md" | wc -l
+
+
+
+  despliegue:
+    name: Despliegue simulado
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Ejecutar validaciones
+        run: |
+          bash scripts/index.sh
