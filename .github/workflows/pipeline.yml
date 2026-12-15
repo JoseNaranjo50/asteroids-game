@@ -48,3 +48,11 @@ jobs:
           echo ""
           echo "Archivos Markdown encontrados (6 esperados):"
           find Saavedra-Roberto -type f -name "*.md" | sort
+
+      # ==========================================
+      # SECCIÓN 4: DESPLIEGUE SIMULADO
+      # ==========================================
+      - name: 4. Despliegue simulado con validaciones
+        run: |
+          chmod +x scripts/index.sh
+          ./scripts/index.sh
