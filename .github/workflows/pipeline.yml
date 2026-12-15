@@ -73,3 +73,17 @@ jobs:
 
           echo "Total de archivos Markdown:"
           find Cornejo-Dante -type f -name "*.md" | wc -l
+
+
+
+  despliegue:
+    name: Despliegue simulado
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Ejecutar validaciones
+        run: |
+          bash scripts/index.sh
