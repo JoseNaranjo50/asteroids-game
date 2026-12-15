@@ -30,3 +30,20 @@ jobs:
           echo "5. Commit SHA: $SHA"
           echo "6. ID de ejecucion: $EJECUCION"
           echo "7. Workflow: $WORKFLOW"
+
+          
+  sistema:
+    name: Informacion del sistema
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Mostrar siete datos del sistema
+        run: |
+          echo "1. Fecha: $(date +'%Y-%m-%d')"
+          echo "2. Hora UTC: $(date -u +'%H:%M:%S')"
+          echo "3. Sistema operativo: $(uname -s)"
+          echo "4. Kernel: $(uname -r)"
+          echo "5. Arquitectura: $(uname -m)"
+          echo "6. Hostname: $(hostname)"
+          echo "7. Directorio actual: $(pwd)"
+
