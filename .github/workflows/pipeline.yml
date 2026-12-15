@@ -31,7 +31,7 @@ jobs:
           echo "6. ID de ejecucion: $EJECUCION"
           echo "7. Workflow: $WORKFLOW"
 
-          
+
   sistema:
     name: Informacion del sistema
     runs-on: ubuntu-latest
@@ -47,3 +47,29 @@ jobs:
           echo "6. Hostname: $(hostname)"
           echo "7. Directorio actual: $(pwd)"
 
+
+
+  informe:
+    name: Informe de estructura del proyecto
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Mostrar estructura personal
+        run: |
+          echo "INFORME DE ESTRUCTURA - DANTE CORNEJO"
+          echo "-----------------------------------"
+
+          echo "Carpetas encontradas:"
+          find Cornejo-Dante -mindepth 1 -maxdepth 1 -type d | sort
+
+          echo "Archivos Markdown encontrados:"
+          find Cornejo-Dante -type f -name "*.md" | sort
+
+          echo "Total de carpetas:"
+          find Cornejo-Dante -mindepth 1 -maxdepth 1 -type d | wc -l
+
+          echo "Total de archivos Markdown:"
+          find Cornejo-Dante -type f -name "*.md" | wc -l
