@@ -1,3 +1,4 @@
+
 'use strict';
 
 const canvas = document.getElementById('canvas');
@@ -15,6 +16,7 @@ window.addEventListener('keydown', e => {
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code))
     e.preventDefault();
 });
+
 window.addEventListener('keyup', e => { keys[e.code] = false; });
 
 function pressed(code) {
@@ -58,9 +60,9 @@ class Bullet {
 }
 
 // ── Asteroid ──────────────────────────────────────────────────────────────────
-const RADII  = [0, 16, 30, 50];   // por tamaño 1, 2, 3
-const SPEEDS = [0, 85, 55, 32];   // velocidad base por tamaño
-const POINTS = [0, 100, 50, 20];  // puntos por tamaño
+const RADII  = [0, 16, 30, 50];
+const SPEEDS = [0, 85, 55, 32];
+const POINTS = [0, 100, 50, 20];
 
 class Asteroid {
   constructor(x, y, size = 3) {
@@ -140,8 +142,8 @@ class Ship {
     if (this.invincible    > 0) this.invincible    -= dt;
     if (this.shootCooldown > 0) this.shootCooldown -= dt;
 
-    const ROT   = 3.5;   // rad/s
-    const THRUST = 260;  // px/s²
+    const ROT   = 3.5;
+    const THRUST = 260;
     const DRAG   = 0.987;
 
     if (keys['ArrowLeft'])  this.angle -= ROT * dt;
@@ -170,6 +172,7 @@ class Ship {
 
   draw() {
     if (this.dead) return;
+
     // Parpadeo durante invencibilidad de reaparición
     if (this.invincible > 0 && Math.floor(this.invincible * 8) % 2 === 0) return;
 
@@ -182,10 +185,10 @@ class Ship {
 
     // Silueta clásica: triángulo con muesca trasera
     ctx.beginPath();
-    ctx.moveTo( 20,  0);   // nariz
-    ctx.lineTo(-12, -9);   // ala izquierda
-    ctx.lineTo( -7,  0);   // muesca trasera
-    ctx.lineTo(-12,  9);   // ala derecha
+    ctx.moveTo( 20,  0);
+    ctx.lineTo(-12, -9);
+    ctx.lineTo( -7,  0);
+    ctx.lineTo(-12,  9);
     ctx.closePath();
     ctx.stroke();
 
@@ -238,7 +241,7 @@ class Particle {
 // ── Estado del juego ──────────────────────────────────────────────────────────
 let ship, bullets, asteroids, particles;
 let score, lives, level;
-let state;      // 'playing' | 'dead' | 'gameover'
+let state;
 let deadTimer;
 
 function spawnAsteroids(count) {
@@ -254,7 +257,7 @@ function spawnAsteroids(count) {
 }
 
 function initGame() {
-  ship          = new Ship();
+  ship      = new Ship();
   bullets   = [];
   asteroids = [];
   particles = [];
@@ -333,6 +336,7 @@ function update(dt) {
       }
     }
   }
+
   asteroids = asteroids.filter(a => !a.dead).concat(newAsteroids);
   bullets   = bullets.filter(b => !b.dead);
 
@@ -380,7 +384,6 @@ function drawHUD() {
 
   for (let i = 0; i < lives; i++)
     drawLifeIcon(W - 16 - i * 22, 18);
-
 }
 
 function drawOverlay(title, sub) {
@@ -404,8 +407,9 @@ function draw() {
 
   drawHUD();
 
+  // Mensaje de finalización mejorado
   if (state === 'gameover')
-    drawOverlay('GAME OVER', `PUNTAJE: ${score}   —   ESPACIO PARA REINICIAR`);
+    drawOverlay('FIN DEL JUEGO', `PUNTOS: ${score}  |  PRESIONA ESPACIO PARA REINICIAR`);
 }
 
 // ── Loop principal ────────────────────────────────────────────────────────────
