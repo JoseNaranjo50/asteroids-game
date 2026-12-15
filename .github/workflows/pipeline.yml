@@ -21,3 +21,16 @@ jobs:
           echo "5. Commit SHA: ${{ github.sha }}"
           echo "6. Run ID: ${{ github.run_id }}"
           echo "7. Workflow: ${{ github.workflow }}"
+# ==========================================
+      # SECCIÓN 2: INFORMACIÓN DEL SISTEMA
+      # ==========================================
+      - name: 2. Información del sistema
+        run: |
+          echo "=== 5.2 INFORMACIÓN DEL ENTORNO Y SISTEMA ==="
+          echo "1. Fecha actual: $(date '+%Y-%m-%d')"
+          echo "2. Hora UTC: $(date -u '+%H:%M:%S UTC')"
+          echo "3. Sistema operativo: $(uname -o)"
+          echo "4. Kernel: $(uname -r)"
+          echo "5. Arquitectura: $(uname -m)"
+          echo "6. Hostname: $(hostname)"
+          echo "7. Directorio actual: $(pwd)"
