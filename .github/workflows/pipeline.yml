@@ -1,0 +1,23 @@
+name: Pipeline DevOps
+
+on:
+  workflow_dispatch:
+
+jobs:
+  pipeline-devops:
+    runs-on: ubuntu-latest
+
+    steps:
+      # ==========================================
+      # SECCIÓN 1: INFORMACIÓN DEL REPOSITORIO
+      # ==========================================
+      - name: 1. Información del repositorio
+        run: |
+          echo "=== 5.1 INFORMACIÓN DEL CONTEXTO GITHUB ==="
+          echo "1. Actor: ${{ github.actor }}"
+          echo "2. Repositorio: ${{ github.repository }}"
+          echo "3. Propietario: ${{ github.repository_owner }}"
+          echo "4. Rama (ref_name): ${{ github.ref_name }}"
+          echo "5. Commit SHA: ${{ github.sha }}"
+          echo "6. Run ID: ${{ github.run_id }}"
+          echo "7. Workflow: ${{ github.workflow }}"
