@@ -1,41 +1,26 @@
-#asiganción de nombre
 name: pipeline
 
-#que accion va activar 
 on:
-  
-    workflow_dispatch:
-  
- 
-
+  workflow_dispatch:
 
 jobs:
-  
   Reporte-Reclutamiento:
-    #sistema operativo
     runs-on: ubuntu-latest
 
-    #Secciones
-
     steps:
-      
-        #Seccion 1
+      # Seccion 1
       - name: Informacion
         run: |
-          echo: "Seccion informacion"
+          echo "Seccion informacion"
           echo "Actor: ${{ github.actor }}"
           echo "Repositorio: ${{ github.repository }}"
           echo "Autor Repositorio: ${{ github.repository_owner }}"
-          echo "Rama Referencial : ${{ github.ref_name }}"
+          echo "Rama Referencial: ${{ github.ref_name }}"
           echo "SHA: ${{ github.sha }}"
           echo "Run ID: ${{ github.run_id }}"
-          echo "Workflow: ${{ github.workflow }}
+          echo "Workflow: ${{ github.workflow }}"
 
-         #Seccion 2
-      - name: Sistema
-        run: |
-          echo: "Seccion Sistema"
-          # Seccion 2
+      # Seccion 2
       - name: Sistema
         run: |
           echo "Fecha: $(date '+%Y-%m-%d')"
@@ -45,22 +30,17 @@ jobs:
           echo "Arquitectura: $(uname -m)"
           echo "Hostname: $(hostname)"
           echo "Directorio actual: $(pwd)"
-     
-         #Seccion 3
+
+      # Seccion 3
       - name: Checkout del repositorio
         uses: actions/checkout@v4
 
       - name: Informe
         run: |
           find "Aguirre-Jair" -maxdepth 3 -ls
-     
-      
-          
 
-        #Seccion 4
+      # Seccion 4
       - name: Despliegue simulado
         run: |
-          echo: "Seccion Despliegue simulado"
-          run: |
           chmod +x scripts/index.sh
           ./scripts/index.sh
