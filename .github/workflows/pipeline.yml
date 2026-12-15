@@ -1,0 +1,58 @@
+name: Pipeline DevOps
+
+on:
+  workflow_dispatch:
+
+jobs:
+  pipeline-devops:
+    runs-on: ubuntu-latest
+
+    steps:
+      # ==========================================
+      # SECCIÓN 1: INFORMACIÓN DEL REPOSITORIO
+      # ==========================================
+      - name: 1. Información del repositorio
+        run: |
+          echo "=== 5.1 INFORMACIÓN DEL CONTEXTO GITHUB ==="
+          echo "1. Actor: ${{ github.actor }}"
+          echo "2. Repositorio: ${{ github.repository }}"
+          echo "3. Propietario: ${{ github.repository_owner }}"
+          echo "4. Rama (ref_name): ${{ github.ref_name }}"
+          echo "5. Commit SHA: ${{ github.sha }}"
+          echo "6. Run ID: ${{ github.run_id }}"
+          echo "7. Workflow: ${{ github.workflow }}"
+# ==========================================
+      # SECCIÓN 2: INFORMACIÓN DEL SISTEMA
+      # ==========================================
+      - name: 2. Información del sistema
+        run: |
+          echo "=== 5.2 INFORMACIÓN DEL ENTORNO Y SISTEMA ==="
+          echo "1. Fecha actual: $(date '+%Y-%m-%d')"
+          echo "2. Hora UTC: $(date -u '+%H:%M:%S UTC')"
+          echo "3. Sistema operativo: $(uname -o)"
+          echo "4. Kernel: $(uname -r)"
+          echo "5. Arquitectura: $(uname -m)"
+          echo "6. Hostname: $(hostname)"
+          echo "7. Directorio actual: $(pwd)"
+# ==========================================
+      # SECCIÓN 3: INFORME DE ESTRUCTURA
+      # ==========================================
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: 3. Informe de estructura del proyecto
+        run: |
+          echo "=== 5.3 INFORME DE CARPETA PERSONAL ==="
+          echo "Subcarpetas encontradas (3 esperadas):"
+          find Saavedra-Roberto -mindepth 1 -maxdepth 1 -type d | sort
+          echo ""
+          echo "Archivos Markdown encontrados (6 esperados):"
+          find Saavedra-Roberto -type f -name "*.md" | sort
+
+      # ==========================================
+      # SECCIÓN 4: DESPLIEGUE SIMULADO
+      # ==========================================
+      - name: 4. Despliegue simulado con validaciones
+        run: |
+          chmod +x scripts/index.sh
+          ./scripts/index.sh
