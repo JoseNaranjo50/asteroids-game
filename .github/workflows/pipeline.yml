@@ -1,0 +1,27 @@
+#asiganción de nombre
+name: pipeline
+
+#que accion va activar 
+on:
+  
+    workflow_dispatch:
+  
+ 
+
+
+jobs:
+  
+  Reporte-Reclutamiento:
+    #sistema operativo
+    runs-on: ubuntu-latest
+
+    #Secciones
+
+    steps:
+      
+        #Seccion 1
+      - name: Informacion
+        run: |
+          echo: Seccion informacion 
+
+     
