@@ -1,0 +1,64 @@
+name: Pipeline DevOps
+
+on:
+  workflow_dispatch:
+
+env:
+  CARPETA: Ramon-Gina
+
+jobs:
+  informacion:
+    name: "1. Informacion"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Datos del contexto de GitHub
+        run: |
+          echo "Actor:               ${{ github.actor }}"
+          echo "Repositorio:         ${{ github.repository }}"
+          echo "Propietario:         ${{ github.repository_owner }}"
+          echo "Rama:                ${{ github.ref_name }}"
+          echo "SHA del commit:      ${{ github.sha }}"
+          echo "ID de ejecucion:     ${{ github.run_id }}"
+          echo "Workflow:            ${{ github.workflow }}"
+  sistema:
+    name: "2. Sistema"
+    runs-on: ubuntu-latest
+    needs: informacion
+    steps:
+      - name: Datos del entorno
+        run: |
+          echo "Fecha:               $(date +%Y-%m-%d)"
+          echo "Hora UTC:            $(date -u +%H:%M:%S)"
+          echo "Sistema operativo:   $(. /etc/os-release && echo "$PRETTY_NAME")"
+          echo "Kernel:              $(uname -r)"
+          echo "Arquitectura:        $(uname -m)"
+          echo "Hostname:            $(hostname)"
+          echo "Directorio actual:   $(pwd)"
+  informe:
+    name: "3. Informe"
+    runs-on: ubuntu-latest
+    needs: sistema
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Recorrer la carpeta personal
+        run: |
+          echo "=== Carpetas de $CARPETA ==="
+          find "$CARPETA" -mindepth 1 -type d | sort
+          echo ""
+          echo "=== Archivos Markdown ==="
+          find "$CARPETA" -type f -name "*.md" | sort
+          echo ""
+          echo "Total de carpetas:  $(find "$CARPETA" -mindepth 1 -type d | wc -l)"
+          echo "Total de archivos:  $(find "$CARPETA" -type f -name '*.md' | wc -l)"
+  despliegue:
+    name: "4. Despliegue simulado"
+    runs-on: ubuntu-latest
+    needs: informe
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Ejecutar script de despliegue
+        run: bash scripts/index.sh "$CARPETA"
