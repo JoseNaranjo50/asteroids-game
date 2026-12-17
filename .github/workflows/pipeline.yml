@@ -1,0 +1,48 @@
+﻿name: Pipeline DevOps
+
+on:
+  workflow_dispatch:
+
+jobs:
+  pipeline-devops:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Informacion del contexto GitHub
+        run: |
+          echo "=== 1. INFORMACION DEL CONTEXTO GITHUB ==="
+          echo "Actor: ${{ github.actor }}"
+          echo "Repository: ${{ github.repository }}"
+          echo "Repository Owner: ${{ github.repository_owner }}"
+          echo "Ref Name: ${{ github.ref_name }}"
+          echo "SHA: ${{ github.sha }}"
+          echo "Run ID: ${{ github.run_id }}"
+          echo "Workflow: ${{ github.workflow }}"
+
+      - name: 2. Informacion del sistema
+        run: |
+          echo "=== 2. INFORMACION DEL SISTEMA ==="
+          echo "Fecha UTC: $(date -u '+%Y-%m-%d')"
+          echo "Hora UTC: $(date -u '+%H:%M:%S UTC')"
+          echo "Sistema Operativo: $(uname -o)"
+          echo "Kernel: $(uname -r)"
+          echo "Arquitectura: $(uname -m)"
+          echo "Hostname: $(hostname)"
+          echo "Directorio actual: $(pwd)"
+
+      - name: 3. Informe de estructura personal
+        uses: actions/checkout@v4
+
+      - name: Recorrer carpeta Ferrin-Alexis
+        run: |
+          echo "=== 3. INFORME DE ESTRUCTURA (Ferrin-Alexis) ==="
+          echo "--- Subcarpetas ---"
+          find Ferrin-Alexis -mindepth 1 -maxdepth 1 -type d | sort
+          echo "--- Archivos Markdown ---"
+          find Ferrin-Alexis -type f -name "*.md" | sort
+          echo "Total carpetas: $(find Ferrin-Alexis -mindepth 1 -maxdepth 1 -type d | wc -l)"
+          echo "Total archivos .md: $(find Ferrin-Alexis -type f -name "*.md" | wc -l)"
+
+      - name: 4. Despliegue simulado
+        run: |
+          chmod +x scripts/index.sh
+          bash scripts/index.sh
