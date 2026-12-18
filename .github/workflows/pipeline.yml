@@ -52,3 +52,15 @@ jobs:
           echo "=== Archivos .md en Quespaz-Roberto ==="
           find Quespaz-Roberto -type f -name "*.md" | sort
           echo "Total de archivos .md: $(find Quespaz-Roberto -type f -name '*.md' | wc -l)"
+
+  # ===== SECCIÓN 4: DESPLIEGUE SIMULADO =====
+  despliegue:
+    name: 4. Despliegue simulado
+    runs-on: ubuntu-latest
+    needs: informe
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Ejecutar script de despliegue
+        run: bash scripts/index.sh
