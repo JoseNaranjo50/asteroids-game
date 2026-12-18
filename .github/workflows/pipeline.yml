@@ -1,0 +1,19 @@
+name: Pipeline DevOps Deber 4
+
+on:
+  workflow_dispatch:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 1. Informacion
+        run: |
+          echo "=== INFORMACION ==="
+          echo "Autor: Kevin Caceres"
+          echo "Repositorio: ${GITHUB_REPOSITORY}"
+          echo "Rama: ${GITHUB_REF_NAME}"
+          ls -la Caceres-Kevin
