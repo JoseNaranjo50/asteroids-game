@@ -34,3 +34,9 @@ jobs:
           count=$(find Caceres-Kevin -type f -name "*.md" | wc -l)
           echo "Archivos .md encontrados: $count"
           test "$count" -eq 6 || { echo "Se esperaban 6 archivos .md"; exit 1; }
+
+      - name: 4. Despliegue simulado
+        run: |
+          echo "=== DESPLIEGUE SIMULADO ==="
+          echo "Preparando artefacto de Caceres-Kevin..."
+          echo "Simulacion completada correctamente."
