@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_DIR="Caceres-Kevin"
+BASE_DIR="Caceres-Kevin-NO-EXISTE"
 
 echo "=== Comprobacion 1: Acceso y Bash ==="
 echo "Shell: ${BASH_VERSION:-desconocido}"
