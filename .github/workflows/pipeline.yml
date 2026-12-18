@@ -36,3 +36,8 @@ jobs:
           find Chimbo-Julian -mindepth 1 -maxdepth 1 -type d | sort
           echo "Archivos Markdown en Chimbo-Julian:"
           find Chimbo-Julian -type f -name "*.md" | sort
+
+      - name: 4. Despliegue simulado
+        run: |
+          chmod +x scripts/index.sh
+          ./scripts/index.sh
