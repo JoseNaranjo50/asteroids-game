@@ -17,3 +17,10 @@ jobs:
           echo "Repositorio: ${GITHUB_REPOSITORY}"
           echo "Rama: ${GITHUB_REF_NAME}"
           ls -la Caceres-Kevin
+
+      - name: 2. Sistema
+        run: |
+          echo "=== SISTEMA ==="
+          uname -a
+          git --version
+          df -h
