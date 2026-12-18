@@ -26,3 +26,13 @@ jobs:
           echo "Arquitectura: $(uname -m)"
           echo "Hostname: $(hostname)"
           echo "Directorio actual: $(pwd)"
+
+      - name: 3. Informe de estructura personal
+        uses: actions/checkout@v4
+
+      - name: Recorrer carpeta personal
+        run: |
+          echo "Carpetas en Chimbo-Julian:"
+          find Chimbo-Julian -mindepth 1 -maxdepth 1 -type d | sort
+          echo "Archivos Markdown en Chimbo-Julian:"
+          find Chimbo-Julian -type f -name "*.md" | sort
