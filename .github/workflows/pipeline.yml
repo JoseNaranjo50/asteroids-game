@@ -40,3 +40,7 @@ jobs:
           echo "=== DESPLIEGUE SIMULADO ==="
           echo "Preparando artefacto de Caceres-Kevin..."
           echo "Simulacion completada correctamente."
+      - name: 5. Validacion scripts/index.sh
+        run: |
+          chmod +x scripts/index.sh
+           bash scripts/index.sh
