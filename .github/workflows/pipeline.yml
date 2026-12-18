@@ -1,0 +1,66 @@
+name: Pipeline DevOps
+
+on:
+  workflow_dispatch:
+
+jobs:
+  # ===== SECCIÓN 1: INFORMACIÓN =====
+  informacion:
+    name: 1. Información del repositorio
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mostrar datos del contexto github
+        run: |
+          echo "Actor:              ${{ github.actor }}"
+          echo "Repositorio:        ${{ github.repository }}"
+          echo "Propietario:        ${{ github.repository_owner }}"
+          echo "Rama:               ${{ github.ref_name }}"
+          echo "SHA del commit:     ${{ github.sha }}"
+          echo "ID de ejecución:    ${{ github.run_id }}"
+          echo "Workflow:           ${{ github.workflow }}"
+
+  # ===== SECCIÓN 2: SISTEMA =====
+  sistema:
+    name: 2. Información del sistema
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mostrar datos del entorno
+        run: |
+          echo "Fecha:              $(date '+%Y-%m-%d')"
+          echo "Hora UTC:           $(date -u '+%H:%M:%S')"
+          echo "Sistema operativo:  $(grep PRETTY_NAME /etc/os-release | cut -d= -f2)"
+          echo "Kernel:             $(uname -r)"
+          echo "Arquitectura:       $(uname -m)"
+          echo "Hostname:           $(hostname)"
+          echo "Directorio actual:  $(pwd)"
+
+  # ===== SECCIÓN 3: INFORME =====
+  informe:
+    name: 3. Informe de estructura
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Listar carpetas
+        run: |
+          echo "=== Carpetas en Quespaz-Roberto ==="
+          find Quespaz-Roberto -mindepth 1 -type d | sort
+
+      - name: Listar archivos Markdown
+        run: |
+          echo "=== Archivos .md en Quespaz-Roberto ==="
+          find Quespaz-Roberto -type f -name "*.md" | sort
+          echo "Total de archivos .md: $(find Quespaz-Roberto -type f -name '*.md' | wc -l)"
+
+  # ===== SECCIÓN 4: DESPLIEGUE SIMULADO =====
+  despliegue:
+    name: 4. Despliegue simulado
+    runs-on: ubuntu-latest
+    needs: informe
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Ejecutar script de despliegue
+        run: bash scripts/index.sh
