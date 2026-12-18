@@ -24,3 +24,13 @@ jobs:
           uname -a
           git --version
           df -h
+
+      - name: 3. Informe
+        run: |
+          echo "=== INFORME ==="
+          for dir in controladores modelos servicios; do
+            test -d "Caceres-Kevin/$dir" || { echo "Falta carpeta $dir"; exit 1; }
+          done
+          count=$(find Caceres-Kevin -type f -name "*.md" | wc -l)
+          echo "Archivos .md encontrados: $count"
+          test "$count" -eq 6 || { echo "Se esperaban 6 archivos .md"; exit 1; }
