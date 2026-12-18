@@ -1,0 +1,18 @@
+name: Pipeline DevOps
+
+on:
+  workflow_dispatch:
+
+jobs:
+  devops-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Información del contexto GitHub
+        run: |
+          echo "Actor: ${{ github.actor }}"
+          echo "Repository: ${{ github.repository }}"
+          echo "Repository Owner: ${{ github.repository_owner }}"
+          echo "Ref Name: ${{ github.ref_name }}"
+          echo "SHA: ${{ github.sha }}"
+          echo "Run ID: ${{ github.run_id }}"
+          echo "Workflow: ${{ github.workflow }}"
