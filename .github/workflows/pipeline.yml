@@ -1,0 +1,42 @@
+name: Pipeline DevOps Deber 4
+
+on:
+  workflow_dispatch:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 1. Informacion
+        run: |
+          echo "=== INFORMACION ==="
+          echo "Autor: Kevin Caceres"
+          echo "Repositorio: ${GITHUB_REPOSITORY}"
+          echo "Rama: ${GITHUB_REF_NAME}"
+          ls -la Caceres-Kevin
+
+      - name: 2. Sistema
+        run: |
+          echo "=== SISTEMA ==="
+          uname -a
+          git --version
+          df -h
+
+      - name: 3. Informe
+        run: |
+          echo "=== INFORME ==="
+          for dir in controladores modelos servicios; do
+            test -d "Caceres-Kevin/$dir" || { echo "Falta carpeta $dir"; exit 1; }
+          done
+          count=$(find Caceres-Kevin -type f -name "*.md" | wc -l)
+          echo "Archivos .md encontrados: $count"
+          test "$count" -eq 6 || { echo "Se esperaban 6 archivos .md"; exit 1; }
+
+      - name: 4. Despliegue simulado
+        run: |
+          echo "=== DESPLIEGUE SIMULADO ==="
+          echo "Preparando artefacto de Caceres-Kevin..."
+          echo "Simulacion completada correctamente."
