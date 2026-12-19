@@ -22,7 +22,6 @@ jobs:
           echo "ID de ejecución:    ${{ github.run_id }}"
           echo "Workflow:           ${{ github.workflow }}"
 
-  # 5.2 Sistema: 7 datos del entorno del runner
   sistema:
     name: "2. Sistema"
     needs: informacion
@@ -37,3 +36,20 @@ jobs:
           echo "Arquitectura:       $(uname -m)"
           echo "Hostname:           $(hostname)"
           echo "Directorio actual:  $(pwd)"
+
+  # 5.3 Informe: recorre la carpeta personal con find
+  informe:
+    name: "3. Informe"
+    needs: sistema
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+      - name: Recorrer Barahona-Antuan
+        run: |
+          echo "== Carpetas =="
+          find Barahona-Antuan -mindepth 1 -type d | sort
+          echo "== Archivos Markdown =="
+          find Barahona-Antuan -type f -name "*.md" | sort
+          echo "== Total =="
+          echo "$(find Barahona-Antuan -mindepth 1 -type d | wc -l) carpetas y $(find Barahona-Antuan -type f -name '*.md' | wc -l) archivos .md"
